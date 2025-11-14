@@ -1,0 +1,81 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Welcome to Django Color Palette{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card shadow-lg p-5 mb-5 bg-white rounded">
+            <h1 class="display-4 mb-4">🎨 Django Color Palette</h1>
+            <p class="lead mb-4">
+                Create beautiful color palettes with our interactive color generator.
+                Perfect for designers, developers, and anyone who loves colors!
+            </p>
+            <hr class="my-4">
+            <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+                <a href="{% url 'color_palette' %}" class="btn btn-primary btn-lg px-4 me-sm-3">
+                    <i class="bi bi-palette"></i> Try Color Generator
+                </a>
+                <a href="#features" class="btn btn-outline-secondary btn-lg px-4">
+                    <i class="bi bi-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="features" class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="h1 mb-3">
+                    <i class="bi bi-shuffle text-primary"></i>
+                </div>
+                <h3>Generate</h3>
+                <p class="card-text">Create beautiful color palettes with a single click.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="h1 mb-3">
+                    <i class="bi bi-plus-circle text-primary"></i>
+                </div>
+                <h3>Customize</h3>
+                <p class="card-text">Add or remove colors to create your perfect palette.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="h1 mb-3">
+                    <i class="bi bi-save text-primary"></i>
+                </div>
+                <h3>Save</h3>
+                <p class="card-text">Save your favorite palettes for later use.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="mt-5 pt-4 pb-2 text-center text-muted">
+    <p>© {% now "Y" %} Django Color Palette. All rights reserved.</p>
+</footer>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+{% endblock %}
